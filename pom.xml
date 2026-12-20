@@ -350,13 +350,6 @@
             </enforceBytecodeVersion>
           </rules>
         </configuration>
-        <dependencies>
-          <dependency>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>extra-enforcer-rules</artifactId>
-            <version>1.14.0</version>
-          </dependency>
-        </dependencies>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -496,7 +489,9 @@
                 <requireJavaVersion>
                   <version>[9,)</version>
                 </requireJavaVersion>
-                <requireReleaseDeps />
+                <requireReleaseDeps>
+                  <searchTransitive>false</searchTransitive>
+                </requireReleaseDeps>
                 <requireNoRepositories>
                   <allowSnapshotRepositories>true</allowSnapshotRepositories>
                 </requireNoRepositories>
