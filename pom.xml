@@ -200,6 +200,18 @@
         </exclusion>
       </exclusions>
     </dependency>
+    <!--
+    GWTTestCase depends on JUnit 3 / JUnit 4, so this dependency is needed.
+    Surefire will automatically add it (along with junit-vintage-engine) to the classpath,
+    but we can resolve it early.
+    Don't resolve junit-vintage-engine as the version can be set by the project.
+    -->
+    <dependency>
+      <groupId>org.apache.maven.surefire</groupId>
+      <artifactId>surefire-junit-platform</artifactId>
+      <version>3.7.0</version>
+      <scope>runtime</scope>
+    </dependency>
 
     <!-- Some artifacts used by invoker tests, declared here so they're resolved early -->
     <!-- Actually because invoker plugin cannot install snapshots through extraArtifacts -->
@@ -303,7 +315,6 @@
             <artifact>org.apache.maven.plugins:maven-source-plugin:3.4.0:maven-plugin</artifact>
             <artifact>org.apache.maven.plugins:maven-war-plugin:3.5.1:maven-plugin</artifact>
             <artifact>org.apache.maven.plugins:maven-antrun-plugin:3.2.0:maven-plugin</artifact>
-            <artifact>org.apache.maven.surefire:surefire-junit4:3.5.6</artifact>
             <artifact>com.google.guava:guava-bom:31.1-jre:pom</artifact>
             <artifact>com.google.guava:guava:31.1-jre</artifact>
             <artifact>com.google.guava:guava-gwt:31.1-jre</artifact>
@@ -311,6 +322,8 @@
             <artifact>com.google.auto.value:auto-value-annotations:1.11.1</artifact>
             <artifact>javax.servlet:servlet-api:2.5</artifact>
             <artifact>junit:junit:4.13.2</artifact>
+            <!-- Automatically added by Surefire, version is the default one from maven-surefire-common -->
+            <artifact>org.junit.vintage:junit-vintage-engine:5.14.5</artifact>
           </extraArtifacts>
         </configuration>
       </plugin>
