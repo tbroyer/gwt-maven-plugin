@@ -141,7 +141,7 @@
     <dependency>
       <groupId>org.apache.maven</groupId>
       <artifactId>maven-archiver</artifactId>
-      <version>3.6.6</version>
+      <version>3.7.0</version>
       <exclusions>
         <exclusion>
           <groupId>org.apache.maven</groupId>
@@ -341,7 +341,7 @@
           <dependency>
             <groupId>org.codehaus.mojo</groupId>
             <artifactId>extra-enforcer-rules</artifactId>
-            <version>1.13.0</version>
+            <version>1.14.0</version>
           </dependency>
         </dependencies>
       </plugin>
